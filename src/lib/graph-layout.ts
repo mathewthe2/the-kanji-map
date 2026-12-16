@@ -12,10 +12,10 @@
 //   DESKTOP_GRAPH_LAYER  top-[calc(3rem+330px)] = header (3rem) + top row (330px)
 //                        left-[40%]            = 2fr of the 2fr+3fr bottom row
 // Mobile: the graph tab of the mobile carousel. The carousel is full-width
-// below the 3rem header and reserves its tab bar with pb-11; the layer
-// mirrors that inset with bottom-11 (the two values must stay equal).
+// below the 3rem header and reserves its tab bar with pt-11; the graph layer
+// mirrors that inset with a 44px top offset (the two values must stay equal).
 // 44px covers the measured tab-bar height (~43.4px) so the layer never
-// overlaps the bar's top edge and swallows taps meant for the tabs.
+// overlaps the bar or swallows taps meant for the tabs.
 
 // The header height (3rem); also the top offset of both graph layers. Used
 // by both the desktop and the mobile header, hence the neutral name.
@@ -32,5 +32,5 @@ export const DESKTOP_GRAPH_LAYER =
 
 export const MOBILE_GRAPH_CELL = "size-full";
 export const MOBILE_GRAPH_LAYER =
-  "fixed inset-x-0 top-[3rem] bottom-11 z-10 overflow-hidden will-change-transform";
-export const MOBILE_TAB_BAR_INSET = "pb-11";
+  "fixed inset-x-0 top-[calc(3rem+2.75rem)] bottom-0 z-10 overflow-hidden will-change-transform";
+export const MOBILE_TAB_BAR_INSET = "pt-11";
