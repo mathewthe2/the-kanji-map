@@ -184,7 +184,7 @@ export const MobileLayout = ({
         </Carousel>
         <div
           className={cn(
-            "absolute bg-background bottom-0 space-x-1 border-t cursor-pointer px-[3px] py-[3.2px] shadow-inner-shadow w-full grid grid-cols-5 shrink-0",
+            "absolute bg-background top-0 space-x-1 border-b cursor-pointer px-[3px] py-[3.2px] shadow-inner-shadow w-full grid grid-cols-5 shrink-0",
           )}
         >
           {tabs.map((tab, idx) => (
