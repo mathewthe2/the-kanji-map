@@ -55,7 +55,7 @@ function KanjiPageContentInner({
   canonicalId,
   ...props
 }: KanjiPageContentProps) {
-  const isMobile = useMediaQuery({ query: "(max-width: 767px)" });
+  const isMobile = useMediaQuery({ query: "(max-width: 767px)" }) || (typeof window !== "undefined" && new URLSearchParams(window.location.search).get("ik_embed") === "1");
   const { replace } = useRouter();
   // The server renders the placeholder below. A plain useState, flipped in
   // a layout effect before the first paint, keeps the first client render
