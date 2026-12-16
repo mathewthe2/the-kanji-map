@@ -17,6 +17,15 @@ Latest release: **2026-10-29 – Version 6.3.1**
 
 For full release history, see [CHANGELOG.md](./CHANGELOG.md).
 
+## ImmersionKitConnect package
+
+This fork can publish an offline static bundle for ImmersionKitConnect. Push a tag
+such as `ik-v6.3.1` to build the site, run TypeScript type checking, and attach
+`kanji-map.zip` to a GitHub release. The add-on downloads and installs that ZIP
+into the active Anki profile; it never embeds or opens the hosted website.
+
+See [the package integration notes](./docs/immersionkitconnect-package.md).
+
 ## Development
 
 Use Bun for local development and dependency installation.
