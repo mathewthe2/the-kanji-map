@@ -27,6 +27,11 @@ function readStoredGraphStyle(): "2D" | "3D" {
     return DEFAULT_GRAPH_PREFERENCE.state.style;
   }
   try {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("ik_embed") === "1") {
+      const embeddedStyle = params.get("graph_style")?.toUpperCase();
+      if (embeddedStyle === "2D" || embeddedStyle === "3D") return embeddedStyle;
+    }
     const raw = window.localStorage.getItem(GRAPH_PREFERENCE_STORAGE_KEY);
     const style = raw
       ? (JSON.parse(raw) as { state?: { style?: string } })?.state?.style
@@ -41,7 +46,7 @@ function readStoredGraphStyle(): "2D" | "3D" {
 
 // Derived atoms for individual properties within the nested structure
 const styleAtom = atom(
-  (get) => get(graphPreferenceAtom).state.style,
+  (get) => readStoredGraphStyle(),
   (get, set, newStyle: "3D" | "2D") => {
     const current = get(graphPreferenceAtom);
     set(graphPreferenceAtom, {
@@ -74,7 +79,15 @@ const outLinksAtom = atom(
 );
 
 const particlesAtom = atom(
-  (get) => get(graphPreferenceAtom).state.particles,
+  (get) => {
+    if (typeof window !== "undefined") {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get("ik_embed") === "1") {
+        return params.get("arrow_particles") !== "0";
+      }
+    }
+    return get(graphPreferenceAtom).state.particles;
+  },
   (get, set, newParticles: boolean) => {
     const current = get(graphPreferenceAtom);
     set(graphPreferenceAtom, {
