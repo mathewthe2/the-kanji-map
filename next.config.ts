@@ -1,7 +1,9 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  // Only use static export for production builds, not dev mode
+  // Static export uses one directory per kanji so the add-on can load
+  // /<kanji>/index.html from its installed package.
+  trailingSlash: true,
   ...(process.env.NODE_ENV === "production" && { output: "export" }),
 };
 
