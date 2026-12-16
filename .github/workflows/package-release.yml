@@ -31,14 +31,8 @@ jobs:
           mkdir -p package
           cp -R out/. package/
           cp LICENSE README.md package/
-          cat > package/ik-kanji-map.json <<'EOF'
-          {
-            "schema_version": 1,
-            "id": "kanji-map",
-            "version": "${GITHUB_REF_NAME#ik-v}",
-            "entrypoint": "index.html"
-          }
-          EOF
+          PACKAGE_VERSION="${GITHUB_REF_NAME#ik-v}"
+          printf '{"schema_version":1,"id":"kanji-map","version":"%s","entrypoint":"index.html"}\\n' "$PACKAGE_VERSION" > package/ik-kanji-map.json
           cd package
           zip -qr ../kanji-map.zip .
       - name: Publish release asset
